@@ -77,14 +77,14 @@ strong, b, th {
 
   /* 右侧 On this page 缩窄，避免挤占宝贵的中央可视宽度 */
   .right-sidebar-container {
-    width: 13rem !important;
-    min-width: 13rem !important;
-    max-width: 13rem !important;
+    width: 10rem !important;
+    min-width: 10rem !important;
+    max-width: 10rem !important;
     flex-shrink: 0;
   }
 
   .right-sidebar {
-    width: 13rem !important;
+    width: 10rem !important;
     padding-inline-end: 1rem;
   }
 
@@ -94,8 +94,8 @@ strong, b, th {
   }
 
   /* 中间主内容区扩充填满 */
-  :global([data-has-sidebar][data-has-toc]) .main-pane {
-    width: calc(100% - 13.5rem) !important;
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - 10rem) !important;
     max-width: none !important;
   }
 
@@ -127,4 +127,3 @@ strong, b, th {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-

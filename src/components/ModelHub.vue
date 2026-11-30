@@ -123,11 +123,11 @@
                 <span class="sort-icon">{{ getSortIndicator('index') }}</span>
               </div>
             </th>
-            <th v-if="currentPool !== 'trae'"
+            <th
               class="th-tier sortable"
               :class="{ active: sortKey === 'tier' }"
               @click="toggleSort('tier')"
-              title="按梯队排序（优先级：梯队等级 -> 费率 -> 模型名）"
+              title="按梯队排序；Trae 同梯队按推荐顺序排列"
             >
               <div class="th-inner">
                 <span>梯队评级</span>
@@ -191,7 +191,7 @@
             :class="{ 'row-t0': item.tier === 'T0', 'row-blocked': item.tier === 'T3' && currentPool === 'goat', 'row-wb': currentPool === 'workbuddy' }"
           >
             <td class="td-index">{{ index + 1 }}</td>
-            <td v-if="currentPool !== 'trae'" class="td-tier">
+            <td class="td-tier">
               <span
                 class="badge-tier"
                 :class="getTierClass(item.tier)"
@@ -252,6 +252,11 @@
       <div v-if="filteredModels.length === 0" class="empty-state">
         <p>🔍 没有找到匹配的模型，试试搜索别的关键词吧～</p>
       </div>
+    </div>
+
+    <div v-if="currentPool === 'trae'" class="trae-guide">
+      <strong>Trae 选型梯队（本站建议，2026-11-30）</strong>：T0 重点推荐、T1 日常精选、T2 其他选择；待验证表示资料不足或渠道请求异常，并非性能排名或封禁。评分参考同名模型公开资料和本次识图测试，未对 Trae 渠道做统一编码或速度基准，实际版本和路由可能不同。
+      参考资料：<a href="https://commandcode.ai/models/kimi-k3" target="_blank" rel="noopener noreferrer">Kimi K3</a>、<a href="https://commandcode.ai/models/glm-5-3-flash" target="_blank" rel="noopener noreferrer">GLM-5.3 Flash</a>、<a href="https://commandcode.ai/models/qwen3-8-max" target="_blank" rel="noopener noreferrer">Qwen 3.8 Max</a>、<a href="https://commandcode.ai/models/deepseek-v4-1-flash" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash</a>、<a href="https://commandcode.ai/models/minimax-m3" target="_blank" rel="noopener noreferrer">MiniMax M3</a>。
     </div>
 
     <!-- 底部表头交互与智能排序规则说明及叠甲声明 -->
@@ -323,14 +328,32 @@ const traeCatalogVision = new Set(['Seed-Code','DeepSeek-V4.1-Flash','GLM-5.3-Fl
 function hasVision(item) { return visionVerified[currentPool.value].has(item.id); }
 
 const traeRawModels = [
-  ['Seed-Code','Seed'], ['DeepSeek-V4.1-Flash','DeepSeek'], ['GLM-5.3-Flash','GLM'], ['GLM-5.3-FlashX','GLM'],
-  ['Kimi-K2.8-Preview','Kimi'], ['Kimi-K3','Kimi'], ['MiMo-V2.6-Flash','Xiaomi'], ['MiMo-V2.6-Pro','Xiaomi'],
-  ['MiniMax-M3','MiniMax'], ['Qwen3.7-Plus','Qwen'], ['Qwen3.8-Flash','Qwen'], ['Qwen3.8-Max','Qwen'],
-  ['Seed-2.1-Pro-0915','Seed'], ['Seed-2.1-Turbo','Seed'], ['Seed-Evolving','Seed'], ['Step-5-Preview','StepFun'],
-  ['DeepSeek-V4-Flash','DeepSeek'], ['DeepSeek-V4-Pro','DeepSeek'], ['GLM-5.2','GLM'], ['GLM-5.3','GLM'],
-  ['Doubao-1.5-pro','Seed'], ['Doubao-1.5-thinking-pro','Seed'], ['DeepSeek-Reasoner（R1）','DeepSeek'],
-  ['DeepSeek-V3','DeepSeek'], ['DeepSeek-V3-0324','DeepSeek']
-].map(([id, vendor], idx) => ({ id, vendor, desc: id === 'GLM-5.2' ? '目录未标视觉，本次渠道实测通过；后端映射待核实。' : 'Trae 国服目录模型', rawIndex: idx, uid: `trae__${idx}` }));
+  ['Kimi-K3','Kimi','T0','长程编程与知识工作参考首选；渠道识图实测通过。'],
+  ['Qwen3.8-Max','Qwen','T0','适合长程编程和综合任务；渠道识图实测通过。'],
+  ['GLM-5.3-Flash','GLM','T0','适合作为日常编程候选；渠道识图实测通过。'],
+  ['DeepSeek-V4.1-Flash','DeepSeek','T1','推理与日常任务候选；渠道识图实测通过。'],
+  ['GLM-5.3-FlashX','GLM','T1','Flash 系列备选；渠道识图实测通过，速度需自行比较。'],
+  ['MiniMax-M3','MiniMax','T1','多模态和智能体任务候选；渠道识图实测通过。'],
+  ['Qwen3.7-Plus','Qwen','T1','通义系列通用备选；渠道识图实测通过。'],
+  ['Qwen3.8-Flash','Qwen','T1','Flash 系列日常备选；渠道识图实测通过。'],
+  ['MiMo-V2.6-Flash','Xiaomi','T2','小米 Flash 系列备选；渠道识图实测通过。'],
+  ['MiMo-V2.6-Pro','Xiaomi','T2','小米 Pro 系列备选；渠道识图实测通过。'],
+  ['Step-5-Preview','StepFun','T2','预览版候选；渠道识图实测通过，稳定性待长期观察。'],
+  ['GLM-5.2','GLM','T2','目录未标视觉，但渠道识图实测通过；后端映射待核实。'],
+  ['Seed-Code','Seed','T2','代码场景候选；识图复测通过，此前出现过 502。'],
+  ['Seed-2.1-Pro-0915','Seed','T2','Seed 系列 Pro 候选；渠道识图实测通过。'],
+  ['Seed-2.1-Turbo','Seed','T2','Seed 系列 Turbo 候选；渠道识图实测通过。'],
+  ['Seed-Evolving','Seed','T2','Seed 系列候选；渠道识图实测通过，版本能力待核实。'],
+  ['Kimi-K2.8-Preview','Kimi','pending','目录标记支持视觉；图片请求两次返回 502，待复测。'],
+  ['DeepSeek-V4-Flash','DeepSeek','pending','图片测试超时；文本及实际后端表现待验证。'],
+  ['DeepSeek-V4-Pro','DeepSeek','pending','图片测试超时；文本及实际后端表现待验证。'],
+  ['GLM-5.3','GLM','pending','图片请求两次返回 502；文本表现及路由待验证。'],
+  ['Doubao-1.5-pro','Seed','pending','图片测试未通过；模型和渠道能力待验证。'],
+  ['Doubao-1.5-thinking-pro','Seed','pending','图片测试未通过；模型和渠道能力待验证。'],
+  ['DeepSeek-Reasoner（R1）','DeepSeek','pending','图片测试返回 422；模型和渠道能力待验证。'],
+  ['DeepSeek-V3','DeepSeek','pending','图片测试未通过；模型和渠道能力待验证。'],
+  ['DeepSeek-V3-0324','DeepSeek','pending','图片测试未通过；模型和渠道能力待验证。']
+].map(([id, vendor, tier, desc], idx) => ({ id, vendor, tier, desc, rawIndex: idx, uid: `trae__${idx}` }));
 
 const currentCategories = computed(() => {
   return currentPool.value === 'goat' ? goatCategories : currentPool.value === 'workbuddy' ? wbCategories : traeCategories;
@@ -347,7 +370,7 @@ function switchPool(pool) {
   currentPool.value = pool;
   selectedCategory.value = '全部';
   searchQuery.value = '';
-  sortKey.value = pool === 'trae' ? 'index' : 'tier';
+  sortKey.value = 'tier';
   sortAsc.value = true;
 }
 
@@ -459,6 +482,7 @@ function getCategoryCount(cat) {
 }
 
 function getTierLabel(tier) {
+  if (currentPool.value === 'trae') return ({ T0: '👑 T0 推荐', T1: '🔥 T1 精选', T2: '⚡ T2 备选', pending: '❔ 待验证' })[tier];
   if (tier === 'T0') return '👑 T0 顶流';
   if (tier === 'T1') return '🔥 T1 强推';
   if (tier === 'T2') return '⚡ T2 优质';
@@ -467,6 +491,7 @@ function getTierLabel(tier) {
 }
 
 function getTierClass(tier) {
+  if (currentPool.value === 'trae' && tier === 'pending') return 'tier-t3-wb';
   if (tier === 'T0') return 'tier-t0';
   if (tier === 'T1') return 'tier-t1';
   if (tier === 'T2') return 'tier-t2';
@@ -475,6 +500,7 @@ function getTierClass(tier) {
 }
 
 function getTierTooltip(tier) {
+  if (currentPool.value === 'trae') return '本站选型建议，并非官方评级；渠道表现和后端版本待持续验证。';
   if (currentPool.value === 'workbuddy') {
     if (tier === 'T0') return 'T0 顶流神卡：满血 671B 深度思考 / Kimi 3.1 Pro 旗舰，自建双活核心王牌！';
     if (tier === 'T1') return 'T1 黄金主力：国产顶级前沿梯队，高可用双节点负载均衡，日常主力首选！';
@@ -548,7 +574,8 @@ const filteredModels = computed(() => {
       const tierA = tierWeights[a.tier] ?? 99;
       const tierB = tierWeights[b.tier] ?? 99;
       result = tierA - tierB;
-      if (result === 0) {
+      if (currentPool.value === 'trae' && result === 0) result = a.rawIndex - b.rawIndex;
+      if (result === 0 && currentPool.value !== 'trae') {
         // 2. 梯队相同，按输入价格
         result = a.inPrice - b.inPrice;
         if (result === 0) {
@@ -615,6 +642,8 @@ function copyText(text, label) {
 </script>
 
 <style scoped>
+.trae-guide { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: .6rem; font-size: .85rem; line-height: 1.7; }
+.trae-guide a { color: var(--sl-color-accent-high); text-decoration: underline; }
 .vision-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .75rem 0; font-size: .85rem; }
 .vision-filter { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; cursor: pointer; }
 .vision-filter input { accent-color: #10b981; width: 1rem; height: 1rem; }
