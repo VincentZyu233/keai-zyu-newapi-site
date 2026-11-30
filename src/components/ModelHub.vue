@@ -31,6 +31,13 @@
           <span class="pool-sub">AMD + 天翼云异地灾备 · 独立分组不扣拼车额度</span>
         </div>
       </button>
+      <button class="pool-tab-btn" :class="{ active: currentPool === 'trae' }" @click="switchPool('trae')">
+        <span class="pool-icon">🌱</span>
+        <div class="pool-info">
+          <div class="pool-title-row"><span class="pool-title">Trae 国服</span><span class="pool-badge wb-badge">模型目录</span></div>
+          <span class="pool-sub">Trae 国服模型 · 识图状态基于渠道测试</span>
+        </div>
+      </button>
     </div>
 
     <!-- 顶部操作控制栏 -->
@@ -58,10 +65,16 @@
           GOAT T1 实付 (1.25 折)
         </span>
       </div>
-      <div v-else class="wb-rate-badge">
+      <div v-else-if="currentPool === 'workbuddy'" class="wb-rate-badge">
         <span class="badge-icon">🎉</span>
         <span class="badge-text">全场 100% 免费福利 · 独立分组不扣拼车余额</span>
       </div>
+      <div v-else class="wb-rate-badge">费用与额度请以实际分组配置为准</div>
+    </div>
+
+    <div class="vision-controls">
+      <label class="vision-filter"><input type="checkbox" v-model="visionOnly" /> 仅看实测支持识图</label>
+      <span>2026-11-30：连续识别两张随机四色图；GOAT、Trae 经 AxonHub 测试，WorkBuddy 经 New-API 测试。标记对应完整模型 ID 和所测链路，短别名、后端映射及其他网关需另行验证；未确认不等于不支持。</span>
     </div>
 
     <!-- 品牌厂商分类过滤器 -->
@@ -83,13 +96,15 @@
     <!-- 状态统计栏 -->
     <div class="status-bar">
       <span v-if="currentPool === 'goat'">
-        已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款模型（包含 <strong>{{ t0Count }}</strong> 款 👑 T0 顶流神卡，<strong>{{ t1Count }}</strong> 款 🔥 T1 黄金主力，<strong>{{ t2Count }}</strong> 款 ⚡ T2 优质精选，<strong>{{ blockedCount }}</strong> 款 🚫 T3 拦截保护）
+        已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款模型；全渠道共 <strong>{{ t0Count }}</strong> 款 👑 T0，<strong>{{ t1Count }}</strong> 款 🔥 T1，<strong>{{ t2Count }}</strong> 款 ⚡ T2，<strong>{{ blockedCount }}</strong> 款 🚫 T3
       </span>
-      <span v-else>
-        已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款 WorkBuddy 双活模型（包含 <strong>{{ t0Count }}</strong> 款 👑 T0 顶流神卡，<strong>{{ t1Count }}</strong> 款 🔥 T1 强推主力，全场 100% 免费）
+      <span v-else-if="currentPool === 'workbuddy'">
+        已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款 WorkBuddy 双活模型；全渠道共 <strong>{{ t0Count }}</strong> 款 👑 T0，<strong>{{ t1Count }}</strong> 款 🔥 T1
       </span>
+      <span v-else>已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款 Trae 国服目录模型</span>
       <span v-if="currentPool === 'goat'" class="sort-tip">💡 T0/T1 享 8x 补贴与 95%+ 缓存；🚫 T3 高消耗模型已开启网关拦截保护</span>
-      <span v-else class="sort-tip">💡 支持 amd/ 和 tyy/ 前缀直接指定单一物理节点，通用模型名走 50:50 自动轮询</span>
+      <span v-else-if="currentPool === 'workbuddy'" class="sort-tip">💡 支持 amd/ 和 tyy/ 前缀直接指定单一物理节点，通用模型名走 50:50 自动轮询</span>
+      <span v-else class="sort-tip">💡 模型 ID 为 Trae 目录快照，实际可用性以网关分组为准</span>
     </div>
 
     <!-- 动态动画表格 -->
@@ -108,7 +123,7 @@
                 <span class="sort-icon">{{ getSortIndicator('index') }}</span>
               </div>
             </th>
-            <th
+            <th v-if="currentPool !== 'trae'"
               class="th-tier sortable"
               :class="{ active: sortKey === 'tier' }"
               @click="toggleSort('tier')"
@@ -119,7 +134,7 @@
                 <span class="sort-icon">{{ getSortIndicator('tier') }}</span>
               </div>
             </th>
-            <th
+            <th v-if="currentPool !== 'trae'"
               class="th-short sortable"
               :class="{ active: sortKey === 'short' }"
               @click="toggleSort('short')"
@@ -141,7 +156,7 @@
                 <span class="sort-icon">{{ getSortIndicator('id') }}</span>
               </div>
             </th>
-            <th
+            <th v-if="currentPool !== 'trae'"
               class="th-price sortable"
               :class="{ active: sortKey === 'inPrice' }"
               @click="toggleSort('inPrice')"
@@ -153,7 +168,7 @@
                 <span class="sort-icon">{{ getSortIndicator('inPrice') }}</span>
               </div>
             </th>
-            <th
+            <th v-if="currentPool !== 'trae'"
               class="th-price sortable"
               :class="{ active: sortKey === 'outPrice' }"
               @click="toggleSort('outPrice')"
@@ -165,7 +180,7 @@
                 <span class="sort-icon">{{ getSortIndicator('outPrice') }}</span>
               </div>
             </th>
-            <th class="th-desc"><span>特性与说明</span></th>
+            <th>识图状态</th><th class="th-desc"><span>特性与说明</span></th>
           </tr>
         </thead>
         <tbody>
@@ -176,7 +191,7 @@
             :class="{ 'row-t0': item.tier === 'T0', 'row-blocked': item.tier === 'T3' && currentPool === 'goat', 'row-wb': currentPool === 'workbuddy' }"
           >
             <td class="td-index">{{ index + 1 }}</td>
-            <td class="td-tier">
+            <td v-if="currentPool !== 'trae'" class="td-tier">
               <span
                 class="badge-tier"
                 :class="getTierClass(item.tier)"
@@ -185,7 +200,7 @@
                 {{ getTierLabel(item.tier) }}
               </span>
             </td>
-            <td class="td-short">
+            <td v-if="currentPool !== 'trae'" class="td-short">
               <span
                 v-if="item.short"
                 class="code-pill clickable"
@@ -205,7 +220,7 @@
                 {{ item.id }}
               </span>
             </td>
-            <td class="td-price in-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
+            <td v-if="currentPool !== 'trae'" class="td-price in-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
               <template v-if="currentPool === 'workbuddy'">
                 <span class="price-val">$0.000</span>
                 <span class="free-text">免费</span>
@@ -214,7 +229,7 @@
                 ${{ formatPrice(item) }}
               </template>
             </td>
-            <td class="td-price out-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
+            <td v-if="currentPool !== 'trae'" class="td-price out-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
               <template v-if="currentPool === 'workbuddy'">
                 <span class="price-val">$0.000</span>
                 <span class="free-text">免费</span>
@@ -223,8 +238,9 @@
                 ${{ formatPrice(item, true) }}
               </template>
             </td>
+            <td><span class="vision-badge" :class="{ verified: hasVision(item) }">{{ hasVision(item) ? '✅ 实测识图' : (currentPool === 'trae' && traeCatalogVision.has(item.id) ? '📋 目录支持 · 未通过实测' : '❔ 未确认') }}</span></td>
             <td class="td-desc">
-              <span v-if="item.tier === 'T3'" class="desc-blocked-tag">[T3 拦截保护]</span>
+              <span v-if="item.tier === 'T3' && currentPool === 'goat'" class="desc-blocked-tag">[T3 拦截保护]</span>
               <span v-if="item.node" class="node-tag" :class="item.node">{{ item.node === 'amd' ? 'AMD 节点' : '天翼云节点' }}</span>
               <span class="desc-text">{{ item.desc }}</span>
             </td>
@@ -239,7 +255,7 @@
     </div>
 
     <!-- 底部表头交互与智能排序规则说明及叠甲声明 -->
-    <div class="table-footer-legend">
+    <div v-if="currentPool !== 'trae'" class="table-footer-legend">
       <div class="legend-header">
         <span class="legend-icon">📐</span>
         <span class="legend-title">表头点击与多级智能排序规则说明：</span>
@@ -284,7 +300,8 @@
 <script setup>
 import { ref, computed } from 'vue';
 
-const currentPool = ref('goat'); // 'goat' | 'workbuddy'
+const currentPool = ref('goat'); // 'goat' | 'workbuddy' | 'trae'
+const visionOnly = ref(false);
 const searchQuery = ref('');
 const selectedCategory = ref('全部');
 const sortKey = ref('tier'); // 默认梯队优先排序 (T0 -> T1 -> T2 -> T3)
@@ -294,15 +311,35 @@ const toastMsg = ref('');
 
 const goatCategories = ['全部', 'DeepSeek', 'Kimi', 'GLM', 'Qwen', 'Grok', 'MiniMax', 'Xiaomi', '其它'];
 const wbCategories = ['全部', 'DeepSeek', 'Kimi', 'GLM', '混元', 'MiniMax', 'StepFun', 'Xiaomi', '其它'];
+const traeCategories = ['全部', 'DeepSeek', 'Kimi', 'GLM', 'Qwen', 'MiniMax', 'Xiaomi', 'Seed', 'StepFun'];
+
+// Results belong to the exact tested request IDs and channels, not model families.
+const visionVerified = {
+  goat: new Set(['Qwen/Qwen3.8-Flash','z-ai/glm-5.3-flash','minimax/minimax-m3.1-flash','xiaomi/mimo-v2.6-flash','deepseek/deepseek-v4.1-flash','Qwen/Qwen3.7-Plus','deepseek/deepseek-v4-flash-vision-exp','Qwen/Qwen3.8-Max','MiniMaxAI/MiniMax-M3','moonshotai/Kimi-K2.5','moonshotai/Kimi-K2.6','moonshotai/Kimi-K2.7-Code','moonshotai/Kimi-K2.7-Code-Highspeed','moonshotai/Kimi-K3']),
+  workbuddy: new Set(['deepseek-v4-pro','deepseek-v4.1-flash','kimi-k3.1-pro','amd/deepseek-v4-pro','deepseek-v3','deepseek-chat','deepseek/deepseek-v4-pro','glm-5.3','glm-5.3-flash','glm-5.2','minimax-m3.1-flash','step-5-preview','mimo-v2.6-pro']),
+  trae: new Set(['Seed-Code','DeepSeek-V4.1-Flash','GLM-5.3-Flash','GLM-5.3-FlashX','Kimi-K3','MiMo-V2.6-Flash','MiMo-V2.6-Pro','MiniMax-M3','Qwen3.7-Plus','Qwen3.8-Flash','Qwen3.8-Max','Seed-2.1-Pro-0915','Seed-2.1-Turbo','Seed-Evolving','Step-5-Preview','GLM-5.2'])
+};
+const traeCatalogVision = new Set(['Seed-Code','DeepSeek-V4.1-Flash','GLM-5.3-Flash','GLM-5.3-FlashX','Kimi-K2.8-Preview','Kimi-K3','MiMo-V2.6-Flash','MiMo-V2.6-Pro','MiniMax-M3','Qwen3.7-Plus','Qwen3.8-Flash','Qwen3.8-Max','Seed-2.1-Pro-0915','Seed-2.1-Turbo','Seed-Evolving','Step-5-Preview']);
+function hasVision(item) { return visionVerified[currentPool.value].has(item.id); }
+
+const traeRawModels = [
+  ['Seed-Code','Seed'], ['DeepSeek-V4.1-Flash','DeepSeek'], ['GLM-5.3-Flash','GLM'], ['GLM-5.3-FlashX','GLM'],
+  ['Kimi-K2.8-Preview','Kimi'], ['Kimi-K3','Kimi'], ['MiMo-V2.6-Flash','Xiaomi'], ['MiMo-V2.6-Pro','Xiaomi'],
+  ['MiniMax-M3','MiniMax'], ['Qwen3.7-Plus','Qwen'], ['Qwen3.8-Flash','Qwen'], ['Qwen3.8-Max','Qwen'],
+  ['Seed-2.1-Pro-0915','Seed'], ['Seed-2.1-Turbo','Seed'], ['Seed-Evolving','Seed'], ['Step-5-Preview','StepFun'],
+  ['DeepSeek-V4-Flash','DeepSeek'], ['DeepSeek-V4-Pro','DeepSeek'], ['GLM-5.2','GLM'], ['GLM-5.3','GLM'],
+  ['Doubao-1.5-pro','Seed'], ['Doubao-1.5-thinking-pro','Seed'], ['DeepSeek-Reasoner（R1）','DeepSeek'],
+  ['DeepSeek-V3','DeepSeek'], ['DeepSeek-V3-0324','DeepSeek']
+].map(([id, vendor], idx) => ({ id, vendor, desc: id === 'GLM-5.2' ? '目录未标视觉，本次渠道实测通过；后端映射待核实。' : 'Trae 国服目录模型', rawIndex: idx, uid: `trae__${idx}` }));
 
 const currentCategories = computed(() => {
-  return currentPool.value === 'goat' ? goatCategories : wbCategories;
+  return currentPool.value === 'goat' ? goatCategories : currentPool.value === 'workbuddy' ? wbCategories : traeCategories;
 });
 
 const searchPlaceholder = computed(() => {
   return currentPool.value === 'goat'
     ? '搜索短别名 / 上游模型 ID / 梯队 (T0/T1/T2/T3) / 说明...'
-    : '搜索模型名称 / 节点别名 (amd/tyy) / 梯队 (T0/T1/T2/T3) / 特性...';
+    : currentPool.value === 'workbuddy' ? '搜索模型名称 / 节点别名 (amd/tyy) / 梯队 / 特性...' : '搜索 Trae 模型名称 / 厂商...';
 });
 
 function switchPool(pool) {
@@ -310,6 +347,8 @@ function switchPool(pool) {
   currentPool.value = pool;
   selectedCategory.value = '全部';
   searchQuery.value = '';
+  sortKey.value = pool === 'trae' ? 'index' : 'tier';
+  sortAsc.value = true;
 }
 
 // 1. GOAT 渠道 50 款模型清单（T0 精炼为 3 款，T3 明确标注拦截保护）
@@ -406,7 +445,7 @@ const wbRawModels = [
 }));
 
 const currentRawModels = computed(() => {
-  return currentPool.value === 'goat' ? goatRawModels : wbRawModels;
+  return currentPool.value === 'goat' ? goatRawModels : currentPool.value === 'workbuddy' ? wbRawModels : traeRawModels;
 });
 
 const t0Count = computed(() => currentRawModels.value.filter(m => m.tier === 'T0').length);
@@ -486,11 +525,14 @@ const filteredModels = computed(() => {
     list = list.filter(item => item.vendor === selectedCategory.value);
   }
 
+  if (visionOnly.value) list = list.filter(hasVision);
+
   const q = searchQuery.value.trim().toLowerCase();
   if (q) {
     list = list.filter(item =>
       (item.short && item.short.toLowerCase().includes(q)) ||
       item.id.toLowerCase().includes(q) ||
+      item.vendor.toLowerCase().includes(q) ||
       item.desc.toLowerCase().includes(q) ||
       (item.tier && item.tier.toLowerCase().includes(q)) ||
       (item.node && item.node.toLowerCase().includes(q))
@@ -573,6 +615,11 @@ function copyText(text, label) {
 </script>
 
 <style scoped>
+.vision-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .75rem 0; font-size: .85rem; }
+.vision-filter { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; cursor: pointer; }
+.vision-filter input { accent-color: #10b981; width: 1rem; height: 1rem; }
+.vision-badge { display: inline-block; white-space: nowrap; padding: .2rem .5rem; border-radius: .5rem; background: rgba(148, 163, 184, .15); font-size: .8rem; }
+.vision-badge.verified { color: #059669; background: rgba(16, 185, 129, .14); font-weight: 700; }
 .model-hub-container {
   margin: 1.5rem 0;
   display: flex;
