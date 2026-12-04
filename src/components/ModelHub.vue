@@ -156,7 +156,7 @@
                 <span class="sort-icon">{{ getSortIndicator('id') }}</span>
               </div>
             </th>
-            <th v-if="currentPool !== 'trae'"
+            <th v-if="currentPool === 'goat'"
               class="th-price sortable"
               :class="{ active: sortKey === 'inPrice' }"
               @click="toggleSort('inPrice')"
@@ -168,7 +168,7 @@
                 <span class="sort-icon">{{ getSortIndicator('inPrice') }}</span>
               </div>
             </th>
-            <th v-if="currentPool !== 'trae'"
+            <th v-if="currentPool === 'goat'"
               class="th-price sortable"
               :class="{ active: sortKey === 'outPrice' }"
               @click="toggleSort('outPrice')"
@@ -220,7 +220,7 @@
                 {{ item.id }}
               </span>
             </td>
-            <td v-if="currentPool !== 'trae'" class="td-price in-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
+            <td v-if="currentPool === 'goat'" class="td-price in-price">
               <template v-if="currentPool === 'workbuddy'">
                 <span class="price-val">$0.000</span>
                 <span class="free-text">免费</span>
@@ -229,7 +229,7 @@
                 ${{ formatPrice(item) }}
               </template>
             </td>
-            <td v-if="currentPool !== 'trae'" class="td-price out-price" :class="{ 'free-price': currentPool === 'workbuddy' }">
+            <td v-if="currentPool === 'goat'" class="td-price out-price">
               <template v-if="currentPool === 'workbuddy'">
                 <span class="price-val">$0.000</span>
                 <span class="free-text">免费</span>
