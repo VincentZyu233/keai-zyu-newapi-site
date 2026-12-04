@@ -127,3 +127,10 @@ strong, b, th {
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
+/* 桌面端全局 0.85x 缩放，为模型表格「特性与说明」列留出更宽敞的展示空间 */
+@media (min-width: 1024px) {
+  html {
+    zoom: 0.85;
+  }
+}
