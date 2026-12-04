@@ -147,3 +147,18 @@ strong, b, th {
 .model-table td:last-child {
   border-right: none;
 }
+
+/* 全局隐藏右侧 On this page 目录栏，释放更多横向宽度给正文与表格 */
+.right-sidebar-container {
+  display: none !important;
+}
+
+@media (min-width: 72rem) {
+  .main-pane {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .sl-container {
+    max-width: 100% !important;
+  }
+}
