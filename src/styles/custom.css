@@ -134,3 +134,16 @@ strong, b, th {
     zoom: 0.85;
   }
 }
+
+/* 模型表格列间添加柔和竖线，并收紧列内左右间距 */
+.model-table th,
+.model-table td {
+  border-right: 1px solid rgba(128, 128, 128, 0.22);
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+.model-table th:last-child,
+.model-table td:last-child {
+  border-right: none;
+}
