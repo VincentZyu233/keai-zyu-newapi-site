@@ -25,7 +25,7 @@
         <span class="pool-icon">🤖</span>
         <div class="pool-info">
           <div class="pool-title-row">
-            <span class="pool-title">WorkBuddy 双活池</span>
+            <span class="pool-title">WorkBuddy 多号活池</span>
             <span class="pool-badge wb-badge">自建双节点 · 100% 免费</span>
           </div>
           <span class="pool-sub">AMD + 天翼云异地灾备 · 独立分组不扣拼车额度</span>
@@ -432,7 +432,7 @@ const goatRawModels = [
   uid: `goat__${m.short || 'none'}__${m.id}__${idx}`
 }));
 
-// 2. WorkBuddy 双活池 20 款模型清单（T0 精炼为 3 款顶级基座）
+// 2. WorkBuddy 多号活池 20 款模型清单（T0 精炼为 3 款顶级基座）
 const wbRawModels = [
   // T0 顶流神卡（精炼 3 款核心基座）
   { short: "deepseek-v4-pro", id: "deepseek-v4-pro", vendor: "DeepSeek", tier: "T0", inPrice: 0, outPrice: 0, desc: "旗舰满血推理模型，自动在学校 AMD 与天翼云双节点 50:50 轮询负载均衡 [T0 顶流神卡]" },
