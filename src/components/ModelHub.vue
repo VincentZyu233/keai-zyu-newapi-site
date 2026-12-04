@@ -134,7 +134,7 @@
                 <span class="sort-icon">{{ getSortIndicator('tier') }}</span>
               </div>
             </th>
-            <th v-if="currentPool !== 'trae'"
+            <th v-if="currentPool === 'workbuddy'"
               class="th-short sortable"
               :class="{ active: sortKey === 'short' }"
               @click="toggleSort('short')"
@@ -200,7 +200,7 @@
                 {{ getTierLabel(item.tier) }}
               </span>
             </td>
-            <td v-if="currentPool !== 'trae'" class="td-short">
+            <td v-if="currentPool === 'workbuddy'" class="td-short">
               <span
                 v-if="item.short"
                 class="code-pill clickable"
@@ -214,10 +214,10 @@
             <td class="td-id">
               <span
                 class="code-full clickable"
-                @click="copyText(item.id, '完整模型 ID')"
+                @click="copyModelNames(item)"
                 title="点击复制模型 ID"
               >
-                {{ item.id }}
+                {{ truncateMiddle(item.id, 22) }}
               </span>
             </td>
             <td v-if="currentPool === 'goat'" class="td-price in-price">
@@ -625,6 +625,22 @@ const filteredModels = computed(() => {
 
   return list;
 });
+
+function truncateMiddle(str, maxLen = 22) {
+  if (!str || str.length <= maxLen) return str;
+  const keep = maxLen - 3;
+  const front = Math.ceil(keep / 2);
+  const back = Math.floor(keep / 2);
+  return `${str.slice(0, front)}...${str.slice(-back)}`;
+}
+
+function copyModelNames(item) {
+  if (currentPool.value === 'goat' && item.short) {
+    copyText(`${item.short}\n${item.id}`, '短别名与完整 ID');
+  } else {
+    copyText(item.id, '完整模型 ID');
+  }
+}
 
 function copyText(text, label) {
   navigator.clipboard.writeText(text).then(() => {
