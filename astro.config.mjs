@@ -5,6 +5,9 @@ import vue from '@astrojs/vue';
 export default defineConfig({
   site: 'https://vincentzyu233.github.io',
   base: '/keai-zyu-newapi-site',
+  server: {
+    port: 61020
+  },
   integrations: [
     starlight({
       title: 'keai-zyu-newapi-site',
@@ -44,6 +47,10 @@ export default defineConfig({
         {
           label: '🛠️ 系统架构与运维',
           slug: 'ops'
+        },
+        {
+          label: '🏠 New API 主页备份',
+          slug: 'newapi-home'
         }
       ]
     }),

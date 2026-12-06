@@ -1,0 +1,57 @@
+---
+title: New API 主页备份
+description: 自动同步自 New API 首页的只读备份，请勿手工编辑正文
+---
+
+:::note[自动同步]
+本页正文由 `npm run newapi:home` 从 New API 首页自动拉取，请勿手工修改。
+如果要更新本页，请先修改 New API 首页，再运行脚本。
+:::
+
+{/* sync:begin 此标记之间的内容由 scripts/newapi-home-sync.mjs 管理 */}
+
+## ✨ VincentZyu 的专属 AI 空间 ✨
+
+> **欢迎来到自用高可用 AI 网关！VincentZyu 可爱捏，关注 VincentZyu 谢谢喵～(∠・ω< )⌒★**  
+> 本站目前提供 **`goat` / `wb` / `trae`** 三个渠道，具体模型名称及可用性以对应渠道的模型列表为准。
+
+---
+
+### 📦 渠道与使用说明
+
+| 渠道 (Group) | 来源说明 | 计费与优惠政策 | 使用前提 |
+| :--- | :--- | :--- | :--- |
+| **`goat`** | Command Code GOAT 订阅 Plan（拼车） | **校内用户免费**；校外用户 **5 RMB 以内全额减免**，**5 RMB 以上立减 5 RMB**（含老师报销补贴） | 联系@VincentZyu分配权限 / 额度 |
+| **`wb`** | WorkBuddy 自建逆向协议反代 | **免费使用** | 需至少贡献 **1 个号** 进入 `wb` 号池，由管理员手动开通 `wb` 分组权限 |
+| **`trae`** | Trae 自建逆向协议反代 | **免费使用** | 需至少贡献 **1 个号** 进入 `trae` 号池，由管理员手动开通 `trae` 分组权限 |
+
+---
+
+### 🎫 用户组与可用渠道
+
+用户组由管理员分配；每个用户组可使用下列渠道，创建令牌时只能选择对应渠道的分组。
+
+| 用户组 | 可用的模型渠道 | 说明 |
+| :--- | :--- | :--- |
+| `default` | 无 | 新账号默认分组，暂不可用 |
+| `wb` | WorkBuddy | 单渠道 |
+| `goat` | Command Code GOAT | 单渠道 |
+| `trae` | Trae | 单渠道 |
+| `wb-goat` | WorkBuddy、GOAT | 双渠道 |
+| `wb-trae` | WorkBuddy、Trae | 双渠道 |
+| `goat-trae` | GOAT、Trae | 双渠道 |
+| `wb-goat-trae` | WorkBuddy、GOAT、Trae | 三渠道 |
+| `admin` | WorkBuddy、GOAT、Trae | 管理员 |
+
+---
+
+详细规则请参阅 [渠道定价与使用说明](https://vincentzyu233.github.io/keai-zyu-newapi-site/channel-pricing/)。
+
+---
+
+### 🚀 快速接入端点 (Endpoints)
+- **公网 API Base URL**：`https://newapi.qingshan.vincentzyu233.cn/v1` / `http://qingshan.vincentzyu233.cn:10102/v1`（原 ~~`http://laoke.vincentzyu233.cn:10102/v1`~~）
+- **EasyTier 专网直连**：`http://10.126.126.4:3000/v1` (17ms 极速通道)
+- **📖 官方完整文档**：[点击右上角导航或直接点此打开 GitHub Page 文档站](https://vincentzyu233.github.io/keai-zyu-newapi-site/)
+
+{/* sync:end */}
