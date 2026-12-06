@@ -30,6 +30,10 @@ export default defineConfig({
           slug: 'quickstart'
         },
         {
+          label: '💳 渠道定价与使用说明',
+          slug: 'channel-pricing'
+        },
+        {
           label: '🏆 GOAT 模型梯队与避坑指南',
           slug: 'tiers'
         },
