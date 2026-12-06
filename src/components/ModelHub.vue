@@ -11,9 +11,9 @@
         <div class="pool-info">
           <div class="pool-title-row">
             <span class="pool-title">GOAT Plan 官方渠道</span>
-            <span class="pool-badge goat-badge">商业付费 · 1.25 折</span>
+            <span class="pool-badge goat-badge">商业付费 · 1 折</span>
           </div>
-          <span class="pool-sub">Command Code 优质上游 · 8x 补贴与 95%+ 缓存</span>
+          <span class="pool-sub">Command Code 优质上游 · 10x 补贴与 95%+ 缓存</span>
         </div>
       </button>
 
@@ -62,7 +62,7 @@
           <span class="slider"></span>
         </label>
         <span class="toggle-label highlight" :class="{ active: isDiscountMode }">
-          GOAT T1 实付 (1.25 折)
+          GOAT T1 实付 (1 折)
         </span>
       </div>
       <div v-else-if="currentPool === 'workbuddy'" class="wb-rate-badge">
@@ -102,7 +102,7 @@
         已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款 WorkBuddy 双活模型；全渠道共 <strong>{{ t0Count }}</strong> 款 👑 T0，<strong>{{ t1Count }}</strong> 款 🔥 T1
       </span>
       <span v-else>已筛选匹配 <strong>{{ filteredModels.length }}</strong> 款 Trae 国服目录模型</span>
-      <span v-if="currentPool === 'goat'" class="sort-tip">💡 T0/T1 享 8x 补贴与 95%+ 缓存；🚫 T3 高消耗模型已开启网关拦截保护</span>
+      <span v-if="currentPool === 'goat'" class="sort-tip">💡 T0/T1 享 10x 补贴与 95%+ 缓存；🚫 T3 高消耗模型已开启网关拦截保护</span>
       <span v-else-if="currentPool === 'workbuddy'" class="sort-tip">💡 支持 amd/ 和 tyy/ 前缀直接指定单一物理节点，通用模型名走 50:50 自动轮询</span>
       <span v-else class="sort-tip">💡 模型 ID 为 Trae 目录快照，实际可用性以网关分组为准</span>
     </div>
@@ -287,7 +287,7 @@
       <div class="disclaimer-row">
         <span class="disclaimer-badge">🛡️ 叠甲与说明</span>
         <span class="disclaimer-text">
-          上述模型梯队分级（T0 ~ T3）综合搜集参考自公开评测与社区实测，仅供选型与避坑参考。注：上游 CommandCode 宣传的 8x / 10x 补贴额度（充 $10 得最高 $80~$100 额度）属于基于专有缓存命中 95%+ 抵扣折算的营销机制噱头，具体原理可参考 <a href="https://commandcode.ai/docs/plans/goat#how-is-10x-possible" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">CommandCode 官方 10x 说明文档</a>。
+          上述模型梯队分级（T0 ~ T3）综合搜集参考自公开评测与社区实测，仅供选型与避坑参考。注：上游 CommandCode 宣传的 10x 补贴额度（充 $10 得最高 $100 额度）属于基于专有缓存命中 95%+ 抵扣折算的营销机制噱头，具体原理可参考 <a href="https://commandcode.ai/docs/plans/goat#how-is-10x-possible" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: underline;">CommandCode 官方 10x 说明文档</a>。
         </span>
       </div>
     </div>
@@ -385,7 +385,7 @@ const goatRawModels = [
   { short: "deepseek-chat", id: "deepseek/deepseek-v4.1-flash", vendor: "DeepSeek", tier: "T1", inPrice: 0.15, outPrice: 0.60, desc: "V4.1 混合注意力超快推理，98% 缓存命中，日常主力首选" },
   { short: "deepseek-v4.1", id: "deepseek/deepseek-v4.1-flash", vendor: "DeepSeek", tier: "T0", inPrice: 0.15, outPrice: 0.60, desc: "DeepSeek V4.1 极速版，高吞吐代码生成 [T0 顶流神卡]" },
   { short: "dsv4f", id: "deepseek/deepseek-v4-flash-fast", vendor: "DeepSeek", tier: "T1", inPrice: 0.15, outPrice: 0.60, desc: "DeepSeek 极速高吞吐响应模式" },
-  { short: "qwen-plus", id: "Qwen/Qwen3.7-Plus", vendor: "Qwen", tier: "T1", inPrice: 0.15, outPrice: 0.60, desc: "兼顾性能与成本的通义平衡版（8x 额度补贴）" },
+  { short: "qwen-plus", id: "Qwen/Qwen3.7-Plus", vendor: "Qwen", tier: "T1", inPrice: 0.15, outPrice: 0.60, desc: "兼顾性能与成本的通义平衡版（10x 额度补贴）" },
   { short: "gemini-flash", id: "google/gemini-3.8-flash", vendor: "其它", tier: "T3", inPrice: 0.15, outPrice: 0.60, desc: "无官方专有缓存加速，极易烧光 5 小时配额，网关已实施拦截保护 [T3 拦截避坑]" },
   { short: "dsv4fve", id: "deepseek/deepseek-v4-flash-vision-exp", vendor: "DeepSeek", tier: "T1", inPrice: 0.28, outPrice: 0.60, desc: "DeepSeek 多模态视觉解析增强" },
   { short: "qwen", id: "Qwen/Qwen3.8-Max", vendor: "Qwen", tier: "T1", inPrice: 0.40, outPrice: 1.60, desc: "通义旗舰级自主长程逻辑与工具调用" },
@@ -406,7 +406,7 @@ const goatRawModels = [
   { short: "grok-4.5", id: "xai/grok-4.5", vendor: "Grok", tier: "T3", inPrice: 1.50, outPrice: 5.00, desc: "仅 2x 额度且无官方专有缓存加速，网关已实施拦截保护 [T3 拦截避坑]" },
   { short: "grok", id: "xai/grok-4.7", vendor: "Grok", tier: "T3", inPrice: 2.00, outPrice: 6.00, desc: "消耗高昂，网关已开启拦截保护 [T3 拦截避坑]" },
   { short: "grok-4.7", id: "xai/grok-4.7", vendor: "Grok", tier: "T3", inPrice: 2.00, outPrice: 6.00, desc: "Grok 4.7 旗舰款（已开启网关拦截保护） [T3 拦截避坑]" },
-  { short: "mistral-large", id: "mistral/mistral-large-4", vendor: "其它", tier: "T3", inPrice: 2.00, outPrice: 6.00, desc: "欧洲开源旗舰，无 8x 补贴，网关已开启拦截保护 [T3 拦截避坑]" },
+  { short: "mistral-large", id: "mistral/mistral-large-4", vendor: "其它", tier: "T3", inPrice: 2.00, outPrice: 6.00, desc: "欧洲开源旗舰，无 10x 补贴，网关已开启拦截保护 [T3 拦截避坑]" },
   { short: "kimi", id: "moonshotai/Kimi-K3", vendor: "Kimi", tier: "T2", inPrice: 3.00, outPrice: 15.00, desc: "2.8T 参数、100 万长上下文知识工作" },
   { short: "kimi-k3", id: "moonshotai/Kimi-K3", vendor: "Kimi", tier: "T2", inPrice: 3.00, outPrice: 15.00, desc: "Kimi K3 超长窗口旗舰" },
   { short: "llama-70b", id: "meta/llama-3.3-70b-instruct", vendor: "其它", tier: "T2", inPrice: 0.18, outPrice: 0.60, desc: "Meta 开源 Llama 3.3 经典指令微调" },
@@ -507,8 +507,8 @@ function getTierTooltip(tier) {
     if (tier === 'T2') return 'T2 优质精选：多模态、长文本与垂类专精模型。';
     return 'T3 实验试玩：腾讯独家实验模型，趣味对话与轻量尝鲜。';
   }
-  if (tier === 'T0') return 'T0 顶流神卡：享 8x/10x 信用与 98% 专有缓存加速，编程/推理/架构绝对主力，闭眼冲！';
-  if (tier === 'T1') return 'T1 黄金主力：官方共建 8x/10x 补贴与 95%+ 缓存命中，高产稳健！';
+  if (tier === 'T0') return 'T0 顶流神卡：享 10x 信用与 98% 专有缓存加速，编程/推理/架构绝对主力，闭眼冲！';
+  if (tier === 'T1') return 'T1 黄金主力：官方共建 10x 补贴与 95%+ 缓存命中，高产稳健！';
   if (tier === 'T2') return 'T2 白银梯队：国产优质次旗舰，适合特定任务微调。';
   return 'T3 避坑模型：无专有缓存加速，极易烧干 5 小时配额，网关已开启拦截保护。';
 }
@@ -518,10 +518,10 @@ function formatPrice(item, isOut = false) {
   const basePrice = isOut ? item.outPrice : item.inPrice;
   if (!isDiscountMode.value) return basePrice.toFixed(basePrice < 0.01 ? 4 : 3);
   
-  // T0/T1 享 8x 信用 (10/80 = 0.125 实付)
+  // T0/T1 享 10x 信用 (10/100 = 0.1 实付)
   // T2 享 2x 信用 (10/20 = 0.5 实付)
   // T3 标价原样显示或提示
-  let discount = 0.125;
+  let discount = 0.1;
   if (item.tier === 'T2') discount = 0.5;
   if (item.tier === 'T3') discount = 1.0;
   
