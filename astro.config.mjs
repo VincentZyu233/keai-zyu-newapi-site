@@ -47,10 +47,6 @@ export default defineConfig({
         {
           label: '🛠️ 系统架构与运维',
           slug: 'ops'
-        },
-        {
-          label: '🏠 New API 主页备份',
-          slug: 'newapi-home'
         }
       ]
     }),
