@@ -328,6 +328,7 @@ const traeCatalogVision = new Set(['Seed-Code','DeepSeek-V4.1-Flash','GLM-5.3-Fl
 function hasVision(item) { return visionVerified[currentPool.value].has(item.id); }
 
 const traeRawModels = [
+  ['MiniMax-M4','MiniMax','pending','Trae 新增模型；New API 与 AxonHub 文本调用已通过，图片能力待验证。'],
   ['Kimi-K3','Kimi','T0','长程编程与知识工作参考首选；渠道识图实测通过。'],
   ['Qwen3.8-Max','Qwen','T0','适合长程编程和综合任务；渠道识图实测通过。'],
   ['GLM-5.3-Flash','GLM','T0','适合作为日常编程候选；渠道识图实测通过。'],
